@@ -114,7 +114,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.15em .62em .5em;display:grid;gap:.1em;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.72) 38%,rgba(10,10,10,.94))}
 .txt .m{font-family:var(--fm);font-size:.64em;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txt h3{font-family:var(--fb);font-weight:600;font-size:1em;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.txt .p{font-family:var(--fd);font-weight:800;font-size:1.34em;line-height:1;font-variant-numeric:tabular-nums}
+.txt .p{font-family:var(--fd);font-weight:800;font-size:1.34em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .done .txt{background:linear-gradient(180deg,rgba(28,10,11,0),rgba(28,10,11,.78) 38%,rgba(28,10,11,.96))}
 .done .txt .p{color:var(--red-t)}
 /* Marcas del camino */
@@ -591,11 +591,37 @@ function nfcArt(u){
   return studio(u) + `<defs><linearGradient id="${u}cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34343a"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient><linearGradient id="${u}cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b55"/><stop offset=".55" stop-color="#b8121b"/><stop offset="1" stop-color="#3a0306"/></linearGradient></defs><ellipse cx="160" cy="178" rx="112" ry="8" fill="#000" opacity=".7"/>` +
     card(-30, 20, -15, `url(#${u}cd)`) + card(-12, 10, -6, `url(#${u}cd)`) + `<g class="scr">` + card(10, -2, 5, `url(#${u}cr)`, true) + `</g>`;
 }
-const CATART = {negocio:["nfc"], coches:["coupe","black"], relojes:["diver"], casas:["house"], playa:["beach"], depas:["tower"], familia:["family"], tech:["phone"], viajes:["plane"], otros:["gem"]};
+/* Ilustraciones de metas: todo vive en los 130 px de arriba, el texto tapa lo de abajo */
+CAR.f8 = Object.assign({}, CAR.super, {ex: CAR.super.ex + '<path d="M196 112L206 128M206 112L216 128M216 113L226 128" stroke="#000" stroke-width="2.4"/><path d="M58 146L104 140" stroke="#000" stroke-width="3"/>'});
+CAR.chiron = Object.assign({}, CAR.super, {ex: '<path d="M150 110C216 98 242 122 214 150C200 160 170 158 128 156" fill="none" stroke="#e9e9ee" stroke-width="3.2" stroke-linecap="round"/><path d="M214 113C236 122 232 140 212 150L214 128Z" fill="#050505"/><path d="M28 146H42V156H30Z" fill="#000" stroke="#b9b9c0" stroke-width="1.2"/>'});
+CAR.mclaren = Object.assign({}, CAR.super, {ex: CAR.super.ex + '<path d="M250 98H306L303 105H250Z" fill="#17171b" stroke="#fff" stroke-opacity=".35"/><path d="M270 105L266 122M290 105L286 126" stroke="#3a3b40" stroke-width="3"/><path d="M130 130L196 126L180 150H146Z" fill="#000" opacity=".45"/>'});
+CAR.aston = Object.assign({}, CAR.coupe, {ex: CAR.coupe.ex + '<path d="M96 126L118 132L112 138L92 134Z" fill="#050505" stroke="#c9cace" stroke-width="1"/><path d="M29 141L46 139L44 152H31Z" fill="#050505" stroke="#b9b9c0" stroke-width="1"/>'});
+const UPCAR = {f8:1, chiron:1, mclaren:1, aston:1};
+function moto(tf, tank){
+  const w = x => `<circle cx="${x}" cy="0" r="24" fill="#060607" stroke="#45464c" stroke-width="5"/><circle cx="${x}" cy="0" r="12" fill="none" stroke="#8d8f96" stroke-width="2"/><path d="M${x - 17} 0H${x + 17}M${x} -17V17" stroke="#6b6d74" stroke-width="2"/>`;
+  return `<g transform="${tf}">` + w(-46) + w(46) + `<path d="M-46 0L-10 -8L12 -6L26 -44" stroke="#8d8f96" stroke-width="5" fill="none"/><path d="M46 0L24 -50" stroke="#c9cace" stroke-width="5"/><path d="M-18 -26L16 -28L20 -4L-12 0Z" fill="#26262b" stroke="#6b6d74"/><path d="M-62 -48L-22 -40L-6 -30L-20 -24L-44 -34Z" fill="#111114" stroke="#5a5b62"/><path d="M-14 -36C-8 -54 18 -56 28 -46L20 -28L-8 -28Z" fill="${tank}" stroke="#fff" stroke-opacity=".3"/><path d="M22 -52L44 -44L50 -30L30 -30Z" fill="${tank}" stroke="#fff" stroke-opacity=".3"/><circle cx="46" cy="-37" r="4" fill="#fff"/><path d="M18 -56L28 -60" stroke="#c9cace" stroke-width="4" stroke-linecap="round"/><path d="M-12 -2L-58 -14" stroke="#b9b9c0" stroke-width="5" stroke-linecap="round"/></g>`;
+}
+function metaArt(a, u){
+  const bg = studio(u);
+  if (a === "social") return bg + `<rect x="112" y="8" width="96" height="150" rx="13" fill="#0c0c0e" stroke="#6b6d74" stroke-width="2"/><circle cx="160" cy="40" r="17" fill="#d9232d"/><circle cx="160" cy="35" r="6" fill="#fff"/><path d="M149 50Q160 38 171 50" fill="#fff"/><text x="160" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="25" fill="#fff">100K</text><path d="M128 94H192" stroke="#8d8f96" stroke-width="4" stroke-linecap="round"/><g fill="#2b2b30"><rect x="121" y="104" width="24" height="24"/><rect x="148" y="104" width="24" height="24"/><rect x="175" y="104" width="24" height="24"/></g><g class="hb" style="transform-origin:236px 50px"><path d="M236 44c-4-11-20-11-20 3 0 9 20 20 20 20s20-11 20-20c0-14-16-14-20-3z" fill="#ff2b36"/></g><path d="M58 34H96Q102 34 102 40V60Q102 66 96 66H80L70 76V66H58Q52 66 52 60V40Q52 34 58 34Z" fill="#f3eee7"/><path d="M63 46H91M63 54H83" stroke="#0a0a0a" stroke-width="3"/>`;
+  if (a === "drop") return bg + `<g stroke="#1a1010"><path d="M42 72H98V124H42Z" fill="#a3785a"/><path d="M64 72H76V124H64Z" fill="#d9232d"/><path d="M76 38H116V72H76Z" fill="#8a6248"/><path d="M92 38H100V72H92Z" fill="#d9232d"/><path d="M102 78H142V124H102Z" fill="#7a553e"/></g><rect x="166" y="24" width="118" height="78" rx="5" fill="#0c0c0e" stroke="#6b6d74" stroke-width="2"/><path d="M154 108H296L288 118H162Z" fill="#3a3b40"/><path d="M178 88V76M194 88V68M210 88V72M226 88V58M242 88V50M258 88V38" stroke="#5a1015" stroke-width="9"/><path d="M176 74L194 62L210 66L226 50L242 44L268 30" fill="none" stroke="#ff2b36" stroke-width="3.5"/><path d="M258 29H270V41" fill="none" stroke="#ff2b36" stroke-width="3.5"/>`;
+  if (a === "fit") return bg + `<g stroke="#5a5b62"><rect x="66" y="58" width="188" height="9" rx="4" fill="#b9b9c0"/><rect x="82" y="24" width="18" height="77" rx="4" fill="#1b1b1f"/><rect x="60" y="34" width="18" height="57" rx="4" fill="#26262b"/><rect x="220" y="24" width="18" height="77" rx="4" fill="#1b1b1f"/><rect x="242" y="34" width="18" height="57" rx="4" fill="#26262b"/></g><path d="M91 28V97M229 28V97" stroke="#d9232d" stroke-width="3"/><text x="160" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#fff">80 KG</text><text x="160" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#ff5a63">10-15%</text>`;
+  if (a === "closet"){
+    const cl = ["#17171b","#d9232d","#26262b","#e6e1da","#17171b","#5a1015","#3a3b40","#17171b"].map((c, i) => { const x = 92 + i * 19; return `<path d="M${x} 24V30L${x - 8} 38V${80 + i % 3 * 5}H${x + 8}V38L${x} 30" fill="${c}" stroke="#8d8f96" stroke-opacity=".6"/>`; }).join("");
+    const sh = (x, y, c) => `<path d="M${x} ${y}V${y - 9}L${x + 9} ${y - 9}L${x + 15} ${y - 4}H${x + 23}V${y}Z" fill="${c}" stroke="#fff" stroke-opacity=".3"/>`;
+    return bg + `<rect x="22" y="8" width="276" height="150" fill="#1a1314" stroke="#4a3a3a" stroke-width="3"/><path d="M78 8V158M242 8V158" stroke="#4a3a3a" stroke-width="3"/><path d="M80 14H240" stroke="#ffd59a" stroke-width="2.5"/><path d="M82 24H238" stroke="#c9cace" stroke-width="3"/>` + cl + [44, 78, 112].map((y, i) => `<path d="M24 ${y}H76M244 ${y}H296" stroke="#ffb45c" stroke-opacity=".7" stroke-width="2"/>` + sh(38, y - 1, ["#f3eee7","#d9232d","#26262b"][i]) + sh(258, y - 1, ["#26262b","#f3eee7","#d9232d"][i])).join("") + `<rect x="106" y="106" width="108" height="50" fill="#2b2020" stroke="#6b5555"/><circle cx="136" cy="103" r="6" fill="none" stroke="#e8c271" stroke-width="3"/><circle cx="184" cy="103" r="6" fill="none" stroke="#c9cace" stroke-width="3"/>`;
+  }
+  if (a === "office") return `<rect width="320" height="200" fill="#0b0809"/><rect x="20" y="8" width="280" height="86" fill="#25090c"/>` + [30,62,88,122,156,190,222,258].map((x, i) => `<rect x="${x}" y="${[44,30,52,22,40,28,50,34][i]}" width="26" height="${94 - [44,30,52,22,40,28,50,34][i]}" fill="#0e0a0b"/>`).join("") + windows(34, 48, 26, 5, 10, 9, 4, 3, 13, .7) + `<path d="M113 8V94M207 8V94M20 8H300V94H20Z" stroke="#3d3838" stroke-width="4" fill="none"/><path d="M144 74Q160 62 176 74V112H144Z" fill="#17171b" stroke="#6b6d74"/><rect x="178" y="74" width="62" height="34" rx="3" fill="#0c0c0e" stroke="#8d8f96" stroke-width="2"/><path d="M186 100L200 90L212 94L232 81" stroke="#ff2b36" stroke-width="3" fill="none"/><path d="M209 108V116" stroke="#8d8f96" stroke-width="4"/><rect x="60" y="114" width="210" height="9" fill="#5a4038"/><path d="M74 123V190M256 123V190" stroke="#3a2a25" stroke-width="7"/><path d="M88 114L82 90L98 82" stroke="#c9cace" stroke-width="3" fill="none"/><path d="M92 78L108 84L98 92Z" fill="#ffd59a"/>`;
+  if (a === "motos") return bg + moto("translate(78 78) scale(.78)", "#2b2c32") + moto("translate(244 78) scale(.78)", "#3a3b40") + moto("translate(160 100) scale(1.02)", "#d9232d");
+  return "";
+}
+const CATART = {negocio:["nfc"], coches:["coupe","black"], relojes:["diver"], casas:["house"], playa:["beach"], depas:["tower"], familia:["family"], tech:["phone"], viajes:["plane"], personal:["fit"], otros:["gem"]};
 function artInner(it, u){
   const a = it.a || (CATART[it.c] || CATART.otros)[0];
   const col = it.k || (CATART[it.c] || [])[1] || "black";
+  if (UPCAR[a]) return studio(u) + car(a, col, u, "translate(24 -38) scale(.86)");
   if (CAR[a]) return studio(u) + car(a, col, u);
+  const ma = metaArt(a, u); if (ma) return ma;
   if (a === "fleet") return studio(u) + car("suvx", "graphite", u + "1", "translate(8 34) scale(.56)") + car("lux", "black", u + "2", "translate(146 34) scale(.56)") + car("super", "red", u + "3", "translate(52 64) scale(.68)");
   if (a === "diver" || a === "chrono" || a === "gold") return watch(a, u);
   if (a === "phone" || a === "laptop" || a === "buds") return tech(a, u);
@@ -608,12 +634,12 @@ function artStandalone(it){ return `<svg xmlns="http://www.w3.org/2000/svg" view
 function picHtml(it){ const u = safeImg(it.img); return u ? `<img src="${esc(u)}" alt="" draggable="false" data-pid="${esc(it.id)}">` : artSvg(it); }
 
 /* ================= DATOS ================= */
-const CATS = [["negocio","Negocio"],["coches","Coches"],["relojes","Relojes"],["casas","Casas"],["playa","Playa"],["depas","Departamentos"],["familia","Familia"],["tech","Tecnología"],["viajes","Viajes"],["otros","Otros"]];
+const CATS = [["negocio","Negocio"],["coches","Coches"],["relojes","Relojes"],["casas","Casas"],["playa","Playa"],["depas","Departamentos"],["familia","Familia"],["tech","Tecnología"],["viajes","Viajes"],["personal","Personal"],["otros","Otros"]];
 const CATN = Object.fromEntries(CATS);
 /* Precios de referencia de diciembre de 2026 (dólar ~$19.9); las fechas son sugerencias. Todos los carros, en negro mate. Fotos: Wikimedia Commons (licencias libres). */
 const DEF = [
   {id:"w01", from:"v01", n:"Paquete de tarjetas NFC", p:10000, c:"negocio", d:"2027-01", note:"Unas 660 tarjetas a tu costo de ~$15 c/u (20 por $300)", a:"nfc"},
-  {id:"w03", from:"v05", n:"Viajar a París", p:58000, c:"viajes", d:"2027-10", note:"1 persona, ~6 días; vuelo redondo desde CDMX desde ~$15,400", a:"plane", img:"img/0b23ceb7f755b19dfb389ecae2d95ce0.jpg", cr:"NonOmnisMoriar · CC BY-SA 3.0", cu:"https://commons.wikimedia.org/wiki/File:Eiffel_tower_from_trocadero.jpg"},
+  {id:"x03", from:"w03", n:"Viajar a París", p:250000, c:"viajes", d:"2028-06", note:"París a lo grande: $250,000 para el viaje", a:"plane", img:"img/0b23ceb7f755b19dfb389ecae2d95ce0.jpg", cr:"NonOmnisMoriar · CC BY-SA 3.0", cu:"https://commons.wikimedia.org/wiki/File:Eiffel_tower_from_trocadero.jpg"},
   {id:"w05", n:"Equipo de grabación", p:150000, c:"tech", d:"2027-03", note:"Sony FX3 (~$64,000) + lente 24-70 GM II (~$49,000) + DJI Mic 2, luces y gimbal", a:"phone", img:"img/b210cda1e50e51988aeeddba8a1d05de.jpg", cr:"Solomon203 · CC BY-SA 4.0", cu:"https://commons.wikimedia.org/wiki/File:Sony_ILME-FX3_SELP28135G_XLR-K3M_sample_right_side_at_Taipei_101_Store,_Sony_Taiwan_20230108.jpg"},
   {id:"w08", n:"Can-Am Maverick X3 bien equipado", p:850000, c:"coches", d:"2028-03", note:"X3 X rc Turbo RR (~$747,000) + accesorios", a:"suvx", mate:true, img:"img/e3bb2127498171e1165f866bceaac6e8.jpg", cr:"Matti Blume · CC BY-SA 4.0", cu:"https://commons.wikimedia.org/wiki/File:BRP_Can-Am,_BAS_24,_Brussels_(P1170104-RR).jpg"},
   {id:"w09", n:"Visitar 5 estadios de Europa", p:1000000, c:"viajes", d:"2028-08", note:"Cuando tenga $1M: Bernabéu, Camp Nou, Old Trafford, Anfield y Allianz Arena", a:"plane", img:"img/aa01f523dee175ca227df23d29896ade.jpg", cr:"Markus Unger · CC BY 2.0", cu:"https://commons.wikimedia.org/wiki/File:Santiago-Bernabeu-May-2013.jpg"},
@@ -629,7 +655,19 @@ const DEF = [
   {id:"w23", n:"Porsche 911 GT3 RS", p:7800000, c:"coches", d:"2032-06", note:"992 GT3 RS seminuevo: ~$7.2M a $8.9M", a:"super", mate:true, img:"img/316dc719737b3255102e1e33ae9a73e8.jpg", cr:"Daniel Lu · CC BY-SA 4.0", cu:"https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg"},
   {id:"w24", from:"v15", n:"Lamborghini Urus SE", p:8300000, c:"coches", d:"2032-12", note:"Híbrido de 800 hp, 2025 casi nuevo", a:"suvx", mate:true, img:"img/52a9bce6ca20e7cf8871e259a9c36089.jpg", cr:"Alexander-93 · CC BY-SA 4.0", cu:"https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_S_1X7A6796.jpg"},
   {id:"w27", n:"Villa en El Capomo", p:12000000, c:"casas", d:"2034-06", note:"Riviera Nayarit. Terreno + construir la villa con alberca", a:"villa", img:"img/d726ba50a6b4e69c74d86e67d4152277.jpg", cr:"ChrisWDD · CC BY-SA 4.0", cu:"https://commons.wikimedia.org/wiki/File:Koh_Samui_Luxury_Villa_Pool.jpg"},
-  {id:"w28", from:"v18", n:"Casa en la playa", p:15600000, c:"playa", d:"2035-01", note:"Terreno a pie de playa en Matanchén ($8.1M, 750 m²) + construir ~300 m² (~$7.5M)", a:"beach", img:"img/d1608dff357950e4f452e5dab341045e.jpg", cr:"Etienne Tremblay · CC BY 2.0", cu:"https://commons.wikimedia.org/wiki/File:Sunset_Royal_Decameron,_Riviera_Nayarit.jpg"}
+  {id:"w28", from:"v18", n:"Casa en la playa", p:15600000, c:"playa", d:"2035-01", note:"Terreno a pie de playa en Matanchén ($8.1M, 750 m²) + construir ~300 m² (~$7.5M)", a:"beach", img:"img/d1608dff357950e4f452e5dab341045e.jpg", cr:"Etienne Tremblay · CC BY 2.0", cu:"https://commons.wikimedia.org/wiki/File:Sunset_Royal_Decameron,_Riviera_Nayarit.jpg"},
+  {id:"x01", n:"Físico ideal: 80 kg", p:20000, pt:"10-15% de grasa", goal:true, c:"personal", d:"2027-09", note:"80 kilos con entre 10 y 15% de grasa", a:"fit"},
+  {id:"x02", n:"Marca personal", p:100000, pt:"100,000 seguidores", goal:true, c:"personal", d:"2027-12", note:"Llegar a 100,000 seguidores", a:"social"},
+  {id:"x04", n:"Oficina propia", p:250001, pt:"Al ganar $250K/mes", goal:true, c:"negocio", d:"2028-06", note:"Oficina propia chingona cuando llegue a $250,000 al mes", a:"office"},
+  {id:"x05", n:"Tienda de dropshipping", p:1000000, pt:"$1,000,000/mes", goal:true, c:"negocio", d:"2028-12", note:"Vender $1,000,000 al mes", a:"drop"},
+  {id:"x06", n:"Mi clóset", p:1000000, c:"personal", d:"2029-01", note:"Clóset de $1,000,000", a:"closet"},
+  {id:"x07", n:"Aston Martin Vantage", p:6200000, c:"coches", d:"2031-11", note:"Vantage 2025 seminuevo en México: $6.2M", a:"aston", tone:"Negro"},
+  {id:"x08", n:"Colección de motos", p:9000000, c:"coches", d:"2033-03", note:"Colección de $9 millones", a:"motos"},
+  {id:"x09", n:"McLaren 765LT", p:12000000, c:"coches", d:"2034-03", note:"Se anuncian entre US$510,000 y US$750,000 en EE.UU.; sin importación", a:"mclaren", tone:"Full black"},
+  {id:"x10", n:"Ferrari F8", p:13300000, c:"coches", d:"2034-09", note:"F8 Spider 2021 en México: $13.3M", a:"f8", tone:"Full black"},
+  {id:"x11", n:"Departamento en San Diego", p:40000000, c:"depas", d:"2035-06", note:"Depa de $40 millones", a:"sea"},
+  {id:"x12", n:"Bugatti Chiron", p:75000000, c:"coches", d:"2035-10", note:"Chiron 2018 en EE.UU.: ~US$3.75M; sin importación", a:"chiron", tone:"Full black"},
+  {id:"x13", n:"Mi casa", p:150000000, c:"casas", d:"2036-06", note:"La casona: canchas de tenis, fútbol y básquet, sala de cine", a:"villa", img:"img/6cf3d770e5aac0281cf9636110723496.jpg", cr:"Tuantranseo · CC BY 4.0", cu:"https://commons.wikimedia.org/wiki/File:3D_Rendering_of_Modern_Luxury_Villa_Exterior_with_Pool.jpg"}
 ];
 const GOAL = 2.5e8;
 const LS = "camino-exito-v1";
@@ -644,7 +682,7 @@ function items(){
     let o = docs[d.id];
     if (!o && d.from && docs[d.from] && docs[d.from].done) o = {done: true, doneAt: docs[d.from].doneAt || null};
     if (o && o.removed) return;
-    out.push(Object.assign({img:"", done:false}, d, o || {}, {id:d.id, a:d.a, k:d.k, cr:d.cr, cu:d.cu, mate:!!d.mate, dimg:d.img || "", def:true}));
+    out.push(Object.assign({img:"", done:false}, d, o || {}, {id:d.id, a:d.a, k:d.k, cr:d.cr, cu:d.cu, mate:!!d.mate, tone:d.tone, pt:d.pt, goal:!!d.goal, dp:d.p, dimg:d.img || "", def:true}));
   });
   Object.keys(docs).forEach(id => {
     const o = docs[id];
@@ -676,7 +714,11 @@ function geom(W, H, n, u){
   const top = i => { const [up, r] = lane(i); return up ? roadY - gN - ch - r * (ch + rowGap) : roadY + gN + r * (ch + rowGap); };
   return {W, H, Lz, Rz, lanes, cw, ch, k, roadY, gN, x0: Lz * .38, x1: W - Rz * .5, lane, top, x: i => n > 1 ? Lz + cw / 2 + i * step : Lz + avail / 2};
 }
-const metaOf = it => fdate(it.d) + (it.mate ? " · Negro mate" : "");
+const metaOf = it => fdate(it.d) + (it.mate ? " · Negro mate" : it.tone ? " · " + it.tone : "");
+/* metas que no se compran: llevan texto en vez de precio y no suman al total */
+const priceOf = it => it.pt && it.p === it.dp ? it.pt : fmt(it.p);
+const sumOf = all => all.reduce((a, i) => a + (i.goal ? 0 : i.p), 0);
+const barOf = it => it.goal || !it.p ? 0 : Math.min(1, cfg.capital / it.p);
 function posOf(all){
   const c = cfg.capital, n = all.length;
   let pos = -1;
@@ -714,7 +756,7 @@ function render(){
 function renderStats(all){
   $("s-cap").textContent = short(cfg.capital);
   $("s-done").textContent = all.filter(i => i.done).length + "/" + all.length;
-  $("s-total").textContent = short(all.reduce((a, i) => a + i.p, 0));
+  $("s-total").textContent = short(sumOf(all));
 }
 function renderBoard(all){
   const n = all.length;
@@ -730,14 +772,14 @@ function renderBoard(all){
   h += `<div class="goal" style="left:${g.x1}px;top:${g.roadY}px"><i></i></div><div class="lab gl goal-l" style="left:${W - 12}px;bottom:${H - g.roadY + 28}px"><span class="mono">Meta · 2036</span><b>$250M</b></div>`;
   all.forEach((it, i) => {
     const x = g.x(i), up = !!g.lane(i)[0], top = g.top(i);
-    const st = it.done ? "done" : it === nx ? "next" : cfg.capital >= it.p ? "ready" : "";
+    const st = it.done ? "done" : it === nx ? "next" : !it.goal && cfg.capital >= it.p ? "ready" : "";
     const cy0 = up ? top + g.ch : g.roadY, cy1 = up ? g.roadY : top;
     h += `<div class="conn ${st}" style="left:${x}px;top:${cy0}px;height:${Math.max(0, cy1 - cy0)}px"></div><div class="node ${st}" style="left:${x}px;top:${g.roadY}px"></div>`;
     const badge = it.done ? '<span class="badge ok" aria-label="Conseguido">✓</span>' : st === "next" ? '<span class="badge">Siguiente</span>' : st === "ready" ? '<span class="badge">Ya te alcanza</span>' : "";
     h += `<article class="card ${st}" data-id="${esc(it.id)}" style="--i:${i};--dy:${up ? 14 : -14}px;left:${x - g.cw / 2}px;top:${top}px;width:${g.cw}px;height:${g.ch}px;font-size:${f1(13 * g.k)}px">` +
       `<button type="button" class="pic" data-act="edit" data-id="${esc(it.id)}" aria-label="Editar ${esc(it.n)}">${picHtml(it)}</button>` +
       `<span class="no">${String(i + 1).padStart(2, "0")}</span>${badge}` +
-      `<div class="txt"><p class="m">${esc(metaOf(it))}</p><h3>${esc(it.n)}</h3><p class="p">${fmt(it.p)}</p></div></article>`;
+      `<div class="txt"><p class="m">${esc(metaOf(it))}</p><h3>${esc(it.n)}</h3><p class="p">${priceOf(it)}</p></div></article>`;
   });
   const lu = cfg.capital > 0 || pos >= 0;
   h += `<div class="me" style="left:${mx}px;top:${g.roadY}px"></div>`;
@@ -747,7 +789,7 @@ function renderBoard(all){
   }
   track.innerHTML = h;
 }
-function remaining(it){ return Math.max(0, it.p - cfg.capital); }
+function remaining(it){ return it.goal ? 0 : Math.max(0, it.p - cfg.capital); }
 function etaText(it){
   const r = remaining(it);
   if (!r || !cfg.mensual) return "";
@@ -770,9 +812,9 @@ function renderNext(all){
   const r = remaining(nx);
   $("n-k").textContent = "Siguiente checkpoint · " + String(all.indexOf(nx) + 1).padStart(2, "0") + " de " + all.length + " · " + fdate(nx.d);
   $("n-name").textContent = nx.n;
-  $("n-price").textContent = fmt(nx.p);
-  $("n-left").textContent = r ? "Te faltan " + fmt(r) : "Ya tienes el dinero. Ve por él.";
-  $("n-bar").style.width = (nx.p ? Math.min(100, cfg.capital / nx.p * 100) : 0).toFixed(1) + "%";
+  $("n-price").textContent = priceOf(nx);
+  $("n-left").textContent = nx.goal ? "Esta no se compra: se trabaja." : r ? "Te faltan " + fmt(r) : "Ya tienes el dinero. Ve por él.";
+  $("n-bar").style.width = (barOf(nx) * 100).toFixed(1) + "%";
   const e = etaText(nx);
   $("n-eta").textContent = e || (r ? "Pon tu ahorro al mes en Mi dinero y te digo cuándo llegas" : "Márcalo cuando sea tuyo");
 }
@@ -846,7 +888,7 @@ function syncInputs(){
 }
 
 /* ================= ACCIONES ================= */
-function baseDoc(it){ const o = Object.assign({}, docs[it.id] || {}, it); delete o.def; if (it.def){ delete o.a; delete o.k; delete o.cr; delete o.cu; delete o.dimg; delete o.mate; delete o.from; } return o; }
+function baseDoc(it){ const o = Object.assign({}, docs[it.id] || {}, it); delete o.def; if (it.def){ delete o.a; delete o.k; delete o.cr; delete o.cu; delete o.dimg; delete o.mate; delete o.from; delete o.tone; delete o.pt; delete o.goal; delete o.dp; } return o; }
 function toggleGot(id){
   if (blocked()) return;
   const it = items().find(i => i.id === id); if (!it) return;
@@ -868,7 +910,7 @@ let celT = null;
 function celebrate(it){
   const nx = nextOf(items());
   $("cel-k").textContent = "Checkpoint · " + it.n;
-  $("cel-n").textContent = nx ? "Siguiente: " + nx.n + " · " + fmt(nx.p) : "Conseguiste todo lo de tu lista. Agrega más.";
+  $("cel-n").textContent = nx ? "Siguiente: " + nx.n + " · " + priceOf(nx) : "Conseguiste todo lo de tu lista. Agrega más.";
   const c = $("cel"); c.hidden = false; c.classList.remove("show"); void c.offsetWidth; c.classList.add("show");
   clearTimeout(celT); celT = setTimeout(hideCel, 3200);
 }
@@ -1106,7 +1148,7 @@ async function makePNG(){
   x.fillText("2027 · EL AÑO DE DESPEGUE" + (dd > 0 ? " · FALTAN " + dd + " DÍAS" : ""), pad, ty + 34 * u);
   if ("letterSpacing" in x) x.letterSpacing = "0px";
   /* datos arriba a la derecha */
-  const stats = [["MI CAPITAL", short(cfg.capital), "#F0505A"], ["CONSEGUIDOS", all.filter(i => i.done).length + "/" + n, "#F3EEE7"], ["TODO LO QUE QUIERO", short(all.reduce((a, i) => a + i.p, 0)), "#F3EEE7"]];
+  const stats = [["MI CAPITAL", short(cfg.capital), "#F0505A"], ["CONSEGUIDOS", all.filter(i => i.done).length + "/" + n, "#F3EEE7"], ["TODO LO QUE QUIERO", short(sumOf(all)), "#F3EEE7"]];
   let sx = W - pad;
   for (let i = stats.length - 1; i >= 0; i--){
     x.font = `800 ${46 * u}px ${FD}`; const vw = x.measureText(stats[i][1]).width;
@@ -1128,7 +1170,7 @@ async function makePNG(){
   x.restore();
   all.forEach((it, i) => {
     const cx = g.x(i), up = !!g.lane(i)[0];
-    const st = it.done ? "done" : it === nx ? "next" : cfg.capital >= it.p ? "ready" : "";
+    const st = it.done ? "done" : it === nx ? "next" : !it.goal && cfg.capital >= it.p ? "ready" : "";
     const top = by + g.top(i), left = cx - g.cw / 2, bot = top + g.ch;
     const red = st === "done" || st === "next";
     x.strokeStyle = red ? "#D9232D" : "#4A4542"; x.lineWidth = u;
@@ -1161,7 +1203,8 @@ async function makePNG(){
     x.font = `600 ${f}px ${FB}`; x.fillStyle = "#F3EEE7";
     ls.forEach((l, j) => x.fillText(l, left + tp, nb0 + j * 1.15 * f));
     x.font = `800 ${1.34 * f}px ${FD}`; x.fillStyle = it.done ? "#F0505A" : "#F3EEE7";
-    x.fillText(fmt(it.p), left + tp, pb);
+    const pl = priceOf(it); let pf = 1.34 * f; while (pf > .8 * f && x.measureText(pl).width > g.cw - tp * 2){ pf -= .05 * f; x.font = `800 ${pf}px ${FD}`; }
+    x.fillText(pl, left + tp, pb);
   });
   /* inicio, meta y tú */
   x.fillStyle = "#0A0A0A"; x.strokeStyle = "#F3EEE7"; x.lineWidth = 2 * u; x.beginPath(); x.arc(g.x0, ry, 9 * u, 0, Math.PI * 2); x.fill(); x.stroke();
@@ -1192,10 +1235,10 @@ async function makePNG(){
     const lx = pad + tw + 22 * u, maxw = nw - tw - 22 * u;
     x.font = `600 ${12 * u}px ${FM}`; x.fillStyle = "#9A938D"; x.fillText("SIGUIENTE CHECKPOINT · " + fdate(nx.d).toUpperCase(), lx, bt + 42 * u);
     x.font = `900 ${46 * u}px ${FD}`; x.fillStyle = "#F3EEE7"; let nm = nx.n.toUpperCase(); while (nm.length > 2 && x.measureText(nm).width > maxw) nm = nm.slice(0, -2) + "…"; x.fillText(nm, lx, bt + 86 * u);
-    x.font = `800 ${32 * u}px ${FD}`; x.fillStyle = "#F3EEE7"; x.fillText(fmt(nx.p), lx, bt + 120 * u);
-    const pw = x.measureText(fmt(nx.p)).width;
-    const r = remaining(nx); x.font = `500 ${16 * u}px ${FB}`; x.fillStyle = "#D4CEC7"; x.fillText(r ? "Te faltan " + fmt(r) : "Ya tienes el dinero", lx + pw + 14 * u, bt + 118 * u);
-    x.fillStyle = "#2B2827"; x.fillRect(lx, bt + 134 * u, maxw * .9, 4 * u); x.fillStyle = "#D9232D"; x.fillRect(lx, bt + 134 * u, maxw * .9 * Math.min(1, cfg.capital / Math.max(1, nx.p)), 4 * u);
+    x.font = `800 ${32 * u}px ${FD}`; x.fillStyle = "#F3EEE7"; x.fillText(priceOf(nx), lx, bt + 120 * u);
+    const pw = x.measureText(priceOf(nx)).width;
+    const r = remaining(nx); x.font = `500 ${16 * u}px ${FB}`; x.fillStyle = "#D4CEC7"; x.fillText(nx.goal ? "Se trabaja" : r ? "Te faltan " + fmt(r) : "Ya tienes el dinero", lx + pw + 14 * u, bt + 118 * u);
+    x.fillStyle = "#2B2827"; x.fillRect(lx, bt + 134 * u, maxw * .9, 4 * u); x.fillStyle = "#D9232D"; x.fillRect(lx, bt + 134 * u, maxw * .9 * barOf(nx), 4 * u);
   }
   const yx = pad + nw + 30 * u, yw = W - pad - yx, cwm = (yw - 11 * 6 * u) / 12;
   x.font = `600 ${12 * u}px ${FM}`; x.fillStyle = "#9A938D"; x.fillText("CHECKPOINTS 2027", yx, bt + 42 * u);
