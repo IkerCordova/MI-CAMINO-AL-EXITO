@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A0A0A">
 <title>Mi camino al éxito</title>
-<meta name="claude:search" content="Pantalla de visión personal en negro y rojo: un camino horizontal animado que va del inicio a la izquierda a la meta de $250 millones a la derecha, con todo lo que quiero comprar y lograr ordenado del más barato al más caro, cada uno con foto, precio y fecha. Marca tu progreso, muestra el siguiente checkpoint, los checkpoints de 2027 y un reloj, y genera una imagen para la pantalla de bloqueo. Vision board, dream board, fondo de pantalla de metas.">
+<meta name="claude:search" content="Pantalla de visión personal en negro y rojo: un camino horizontal animado que va del inicio a la izquierda a la meta de $500 millones a la derecha, con todo lo que quiero comprar y lograr ordenado del más barato al más caro, cada uno con foto, precio y fecha. Marca tu progreso, muestra el siguiente checkpoint, los checkpoints de 2027 y un reloj, y genera una imagen para la pantalla de bloqueo. Vision board, dream board, fondo de pantalla de metas.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -669,7 +669,7 @@ const DEF = [
   {id:"x12", n:"Bugatti Chiron", p:75000000, c:"coches", d:"2035-10", note:"Chiron 2018 en EE.UU.: ~US$3.75M; sin importación", a:"chiron", tone:"Full black"},
   {id:"x13", n:"Mi casa", p:150000000, c:"casas", d:"2036-06", note:"La casona: canchas de tenis, fútbol y básquet, sala de cine", a:"villa", img:"img/6cf3d770e5aac0281cf9636110723496.jpg", cr:"Tuantranseo · CC BY 4.0", cu:"https://commons.wikimedia.org/wiki/File:3D_Rendering_of_Modern_Luxury_Villa_Exterior_with_Pool.jpg"}
 ];
-const GOAL = 2.5e8;
+const GOAL = 5e8;
 const LS = "camino-exito-v1";
 
 let docs = {}, cfg = {capital: 0, mensual: 0};
@@ -769,7 +769,7 @@ function renderBoard(all){
   const pos = posOf(all), mx = xOf(g, all, pos);
   let h = `<div class="road" style="left:${g.x0}px;width:${g.x1 - g.x0}px;top:${g.roadY}px"></div><div class="fill" style="left:${g.x0}px;width:${Math.max(0, mx - g.x0)}px;top:${g.roadY}px"></div>`;
   h += `<div class="start" style="left:${g.x0}px;top:${g.roadY}px"><i></i></div><div class="lab st" style="left:${Math.max(10, g.x0 - 9)}px;top:${g.roadY + 18}px"><span class="mono">Inicio</span><b>Dic 2026</b></div>`;
-  h += `<div class="goal" style="left:${g.x1}px;top:${g.roadY}px"><i></i></div><div class="lab gl goal-l" style="left:${W - 12}px;bottom:${H - g.roadY + 28}px"><span class="mono">Meta · 2036</span><b>$250M</b></div>`;
+  h += `<div class="goal" style="left:${g.x1}px;top:${g.roadY}px"><i></i></div><div class="lab gl goal-l" style="left:${W - 12}px;bottom:${H - g.roadY + 28}px"><span class="mono">Meta · 2036</span><b>$500M</b></div>`;
   all.forEach((it, i) => {
     const x = g.x(i), up = !!g.lane(i)[0], top = g.top(i);
     const st = it.done ? "done" : it === nx ? "next" : !it.goal && cfg.capital >= it.p ? "ready" : "";
@@ -1212,7 +1212,7 @@ async function makePNG(){
   x.textAlign = "left"; x.font = `600 ${11 * u}px ${FM}`; x.fillStyle = "#9A938D"; x.fillText("INICIO", sx0, ry + 34 * u);
   x.font = `900 ${28 * u}px ${FD}`; x.fillStyle = "#F3EEE7"; x.fillText("DIC 2026", sx0, ry + 62 * u);
   x.save(); x.translate(g.x1, ry); x.rotate(Math.PI / 4); x.shadowColor = "rgba(217,35,45,.9)"; x.shadowBlur = 40 * u; x.fillStyle = "#D9232D"; x.fillRect(-15 * u, -15 * u, 30 * u, 30 * u); x.restore();
-  x.textAlign = "right"; x.font = `600 ${11 * u}px ${FM}`; x.fillStyle = "#9A938D"; x.fillText("META · 2036", W - 12 * u, ry - 70 * u); x.font = `900 ${34 * u}px ${FD}`; x.fillStyle = "#D9232D"; x.fillText("$250M", W - 12 * u, ry - 36 * u);
+  x.textAlign = "right"; x.font = `600 ${11 * u}px ${FM}`; x.fillStyle = "#9A938D"; x.fillText("META · 2036", W - 12 * u, ry - 70 * u); x.font = `900 ${34 * u}px ${FD}`; x.fillStyle = "#D9232D"; x.fillText("$500M", W - 12 * u, ry - 36 * u);
   x.textAlign = "center";
   x.save(); x.shadowColor = "rgba(217,35,45,.9)"; x.shadowBlur = 30 * u; x.fillStyle = "#fff"; x.beginPath(); x.arc(mx, ry, 10 * u, 0, Math.PI * 2); x.fill(); x.restore();
   x.strokeStyle = "#D9232D"; x.lineWidth = 4 * u; x.beginPath(); x.arc(mx, ry, 12 * u, 0, Math.PI * 2); x.stroke();
